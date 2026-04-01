@@ -1,0 +1,40 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+.pytest_cache/
+.mypy_cache/
+
+# ── Environment variables (never commit real credentials) ─────────────────────
+.env
+!.env.example
+
+# ── Image storage (user-uploaded files) ───────────────────────────────────────
+storage/originals/*
+storage/annotated/*
+!storage/originals/.gitkeep
+!storage/annotated/.gitkeep
+
+# ── Model weights (large binary files — manage via DVC or manual download) ────
+model/weights/*.pt
+model/weights/*.onnx
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

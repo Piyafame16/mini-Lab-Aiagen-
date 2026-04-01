@@ -1,0 +1,27 @@
+# docker-compose.yml
+# Starts the containerised React frontend only.
+# Backend, Ollama, and PostgreSQL run directly on the host.
+#
+# Host port 3000 is used (instead of 80) to avoid conflicts with
+# common services already bound to port 80.
+#
+# Usage:
+#   cp .env.example .env          # then set VITE_API_BASE_URL
+#   docker compose build
+#   docker compose up -d
+#
+# On Windows/macOS with Docker Desktop, use host.docker.internal for the
+# backend host address, e.g.:
+#   VITE_API_BASE_URL=http://host.docker.internal:8000
+#
+# On Linux, use the host LAN IP or Docker bridge IP (usually 172.17.0.1).
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "3000:80"      # host:container — avoids conflicts on port 80
+    restart: unless-stopped
